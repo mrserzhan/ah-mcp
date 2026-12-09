@@ -263,9 +263,9 @@ Tokens are stored automatically at `/home/ah-mcp/.config/ah-mcp/tokens.json` —
 | `ah_get_past_orders` | Past/delivered orders. |
 | `ah_get_order_details` | Full item list for a specific past or upcoming order. |
 | `ah_get_frequent_items` | Products you order most often, ranked by frequency. |
-| `ah_reopen_order` | Unlock a submitted order for editing (before closing time). ⚠️ unconfirmed |
-| `ah_update_order_items` | Add/change/remove items in a reopened order. ⚠️ unconfirmed |
-| `ah_revert_order` | Resubmit a reopened order. **Always call this after `ah_reopen_order`.** ⚠️ unconfirmed |
+| `ah_reopen_order` | Unlock a submitted order for editing (before closing time). Edits count only after the user confirms the order in the AH app. |
+| `ah_update_order_items` | Add/change/remove items in a reopened order. |
+| `ah_revert_order` | Discard edits to a reopened order and restore the previously submitted version. **Does not save changes.** |
 
 ### Shopping list
 
