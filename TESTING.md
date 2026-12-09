@@ -327,12 +327,14 @@ Expect: Products sorted by order_count descending
 Note:   Scans both open and closed fulfillments; returns empty if no order history available
 ```
 
-### 8.5 Edit a submitted order ⚠️ UNCONFIRMED
+### 8.5 Edit a submitted order
 ```
-⚠️ UNCONFIRMED: The API calls succeed (reopen → add → revert) but changes did not
-   appear on the AH website or in ah_get_order_details during testing. This may only
-   work on orders in CONFIRMED state (not UNCONFIRMED). Needs further investigation.
-   Do NOT rely on this for real order modifications until confirmed.
+Note: orderRevert DISCARDS the edits made since orderReopen — that is why changes
+   "did not appear" after reopen → add → revert. Verified on a CONFIRMED order:
+   after reopen + add, the active order shows the new item and total; after revert
+   the order is CONFIRMED again with the original items. Keeping edits presumably
+   requires confirming the order in the AH app before its closing time (no API call
+   for that is known); use revert only to abandon an edit.
 
 Prereq: An order from 8.1 where modifiable=true and state=CONFIRMED
 
@@ -346,10 +348,11 @@ Prompt: "Add product <id> quantity 2 to the reopened order"
 Tool:   ah_update_order_items  items=[{"product_id":<id>,"quantity":2}]
 Expect: "Order updated: 1 item(s) added/changed, 0 item(s) removed."
 
-Step C — Revert (ALWAYS required, even if editing failed):
-Prompt: "Resubmit order <order_id>"
-Tool:   ah_revert_order  order_id=<id>
-Expect: "Order <id> has been resubmitted. Your delivery is back on schedule."
+Step C — Keep or discard:
+Keep:    confirm the order in the AH app; ah_get_order_details then shows the change
+Discard: Prompt "Discard my edits to order <order_id>"
+         Tool   ah_revert_order  order_id=<id>
+         Expect "Order <id> restored to its previously submitted state; changes made since reopening were discarded."
 ```
 
 ---
